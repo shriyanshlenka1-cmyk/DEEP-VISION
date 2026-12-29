@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI in pictures</title>
+<meta name="claude:search" content="A visual website for school students with picture pages explaining AI through large emoji flow diagrams, with bar charts of AI statistics from the Stanford AI Index 2026. Large pictures and very few words.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6ff;--ink:#14193a;--card:#fff;--a:#4b3fd1;--b:#e8632f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1228;--ink:#eceeff;--card:#1a1e40;--a:#9c92ff;--b:#ff9566}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(2.5rem,11vw,5.5rem);line-height:1;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+figure{margin:0;background:var(--card);border-radius:14px;padding:1rem}
+svg{width:100%;height:auto;fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+figcaption b{display:block}
+.row{display:grid;grid-template-columns:8rem 1fr 4.5rem;gap:.6rem;align-items:center;margin:.5rem 0}
+.row i{display:block;height:1.6rem;background:var(--a);border-radius:4px}
+.row:nth-of-type(even) i{background:var(--b)}
+a{color:var(--a)}
+main{max-width:44rem}
+h2{font-size:2rem;text-align:center}
+ol.grid{list-style:none;padding:0;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr))}
+.grid a{display:block;height:100%;box-sizing:border-box;background:var(--card);border-radius:14px;padding:.8rem;text-align:center;text-decoration:none}
+.grid span{display:block;font-size:2.8rem}
+.flow{text-align:center}
+.flow div{background:var(--card);border:3px solid var(--a);border-radius:18px;padding:1.4rem;font-size:clamp(1.4rem,5vw,2.1rem)}
+.flow b{display:block;font-size:2rem;color:var(--b)}
+.row span{display:block}
+nav{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0}
+nav a{background:var(--card);padding:.7rem 1rem;border-radius:8px}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+const P=[["What is AI", "Software doing tasks that need judgement.", "f", ["📥 Input", "🧠 AI model", "💡 Output"]], ["How a model learns", "It improves from mistakes.", "f", ["📚 Examples", "🎯 Guess", "❌ Error", "🔧 Adjust"]], ["Training and using", "Learn first, then answer.", "f", ["📚 Training data", "⚙️ Training", "🧠 Model", "💬 Use"]], ["Supervised learning", "Learns from labelled examples.", "f", ["🖼️ Photo + label", "🧠 Learn", "🏷️ Name new photo"]], ["Unsupervised learning", "Finds groups without labels.", "f", ["🔵🔺🔵🔺", "🔍 Compare", "🔵🔵 and 🔺🔺"]], ["Reinforcement learning", "Learns from rewards.", "f", ["🤖 Act", "🌍 World", "⭐ Reward", "🔁 Try again"]], ["Classification", "Sorts into groups.", "f", ["📧 Email", "🧠 Model", "✅ Wanted or 🚫 Spam"]], ["Regression", "Predicts a number.", "f", ["🏠 Size, place", "🧠 Model", "💰 Price"]], ["Clustering", "Groups similar things.", "f", ["👥 Many items", "📏 Similarity", "🗂️ Groups"]], ["Decision tree", "Answers through questions.", "f", ["🌧️ Raining?", "☂️ Yes: umbrella", "😎 No: none"]], ["Neural network", "Layers pass numbers along.", "f", ["🔢 Input layer", "🕸️ Hidden layers", "🎯 Output layer"]], ["Neuron", "A tiny calculator.", "f", ["🔢 Inputs", "⚖️ Weights", "➕ Sum", "📈 Activation"]], ["Backpropagation", "Traces the error backwards.", "f", ["❌ Error", "⬅️ Trace back", "🔧 Change weights"]], ["Overfitting", "Memorising is not learning.", "f", ["📚 Memorise", "💯 Old data", "😕 New data"]], ["Data cleaning", "Better data, better results.", "f", ["🗑️ Messy data", "🧹 Clean", "✨ Ready data"]], ["Testing a model", "Use unseen examples.", "f", ["📦 All data", "✂️ Split", "📚 Train", "📝 Test"]], ["Bias", "Gaps in data become unfair results.", "f", ["🍎 Only red apples", "🧠 Model", "🍏 Green missed"]], ["Language model", "Predicts the next piece of text.", "f", ["✍️ Text", "🔠 Tokens", "🧠 Model", "➡️ Next token"]], ["Chatbot", "Builds replies bit by bit.", "f", ["❓ Question", "🧠 Model", "💬 Reply", "✅ You check"]], ["Transformer", "Attention links words.", "f", ["🔠 Words", "🔗 Attention", "🧩 Meaning", "➡️ Prediction"]], ["Translation", "One language to another.", "f", ["🇮🇳 नमस्ते", "🧠 Model", "🇬🇧 Hello"]], ["Sentiment analysis", "Reads the mood of text.", "f", ["📝 Review", "🧠 Model", "🙂 or 🙁"]], ["Speech recognition", "Voice to text.", "f", ["🎤 Voice", "🌊 Sound waves", "🔤 Text"]], ["Text to speech", "Text to voice.", "f", ["🔤 Text", "🧠 Model", "🔊 Voice"]], ["Computer vision", "Gets information from images.", "f", ["📷 Image", "🔢 Pixels", "🧠 Model", "🏷️ Label"]], ["Object detection", "Finds and locates things.", "f", ["🛣️ Street photo", "🧠 Model", "🚗 Boxes around cars"]], ["Face recognition", "Matching faces needs privacy care.", "f", ["🙂 Face", "📐 Features", "🗄️ Compare", "🔒 Consent"]], ["Image generation", "Makes new pictures.", "f", ["✍️ Prompt", "🌫️ Noise", "🎨 Refine", "🖼️ Picture"]], ["Deepfakes", "Realistic but false.", "f", ["😲 Shocking clip", "✋ Pause", "🔍 Check source", "🤝 Share only if true"]], ["Recommender", "Suggests what you may like.", "f", ["👀 You watch", "📊 Pattern", "📺 Suggestion"]], ["AI agent", "Plans and uses tools.", "f", ["🎯 Goal", "🗺️ Plan", "🧰 Use tool", "👀 Check"]], ["Robot", "Senses, decides, moves.", "f", ["👁️ Sense", "🧠 Decide", "🦾 Act"]], ["Self-driving car", "A loop that repeats.", "f", ["📡 Sensors", "🧠 Software", "🛞 Steer", "🔁 Repeat"]], ["AI in health", "Doctors make the decision.", "f", ["🩻 Scan", "🧠 AI flags", "👩‍⚕️ Doctor decides"]], ["AI in farming", "Spot disease early.", "f", ["🍃 Leaf photo", "🧠 Model", "🐛 Possible disease", "👨‍🌾 Farmer checks"]], ["AI in weather", "Forecasts from data.", "f", ["🛰️ Satellites", "🧠 Model", "🌦️ Forecast"]], ["AI in banking", "Flags unusual payments.", "f", ["💳 Payment", "🧠 Check", "⚠️ Unusual", "📞 Confirm"]], ["AI in school", "Practice with feedback.", "f", ["✏️ Answer", "🧠 Feedback", "📖 Learn", "👩‍🏫 Teacher"]], ["AI in transport", "Better routes.", "f", ["🗺️ Traffic data", "🧠 Model", "🛣️ Route"]], ["Accessibility", "AI helps people take part.", "f", ["🗣️ Speech", "🧠 Model", "💬 Captions"]], ["Good prompts", "Be clear.", "f", ["🎯 Task", "👤 Reader", "📏 Length", "✅ Check"]], ["Check answers", "Trust after checking.", "f", ["💬 AI says", "📖 Textbook", "👩‍🏫 Teacher", "✅ Use"]], ["Privacy", "Keep secrets to yourself.", "f", ["🔑 Passwords", "🚫 Don’t type", "🔒 Stay safe"]], ["Human oversight", "People stay in charge.", "f", ["🤖 AI suggests", "🧑 Human reviews", "✅ or ❌"]], ["Responsible AI", "Check at every step.", "f", ["🎯 Purpose", "📚 Data", "🧪 Test", "👀 Monitor"]], ["AI and energy", "Computing needs resources.", "f", ["🖥️ Data centre", "⚡ Power", "❄️ Cooling", "💧 Water"]], ["AI and jobs", "Tasks change, skills matter.", "f", ["🔁 Routine tasks", "🤖 Some automated", "📚 Learn new skills"]], ["AI history", "A short timeline.", "f", ["1950 Turing’s test", "1956 “AI” workshop", "1997 Deep Blue beats Kasparov", "2012 Deep learning leap", "2022 ChatGPT launches"]], ["Organisations using AI", "Use rose in one year.", "b", [["Year before", "78"], ["2025", "88"]], "%"], ["People using generative AI", "Countries differ a lot.", "b", [["Singapore", "61"], ["UAE", "54"], ["United States", "28.3"]], "%"], ["Spread of generative AI", "Reached within three years.", "b", [["Using it", "53"], ["Rest", "47"]], "%"], ["Corporate AI investment", "US dollars, billions.", "b", [["2024", "253"], ["2025", "581.7"]], "B"], ["Private AI investment 2025", "China figure omits large state funding.", "b", [["United States", "285.9"], ["China", "12.4"]], "B"], ["AI incidents", "Recorded cases rose.", "b", [["2024", "233"], ["2025", "362"]], ""], ["Transparency score", "Model makers disclosed less.", "b", [["Year before", "58"], ["Latest", "40"]], ""], ["Will AI improve jobs?", "US experts and public disagree.", "b", [["Experts", "73"], ["Public", "23"]], "%"]],m=document.getElementById('m');
+function show(){
+ const i=+location.hash.slice(2),p=P[i-1];
+ if(!p){m.innerHTML='<h1>AI in pictures</h1><p>'+P.length+' picture pages</p><ol class="grid">'+P.map((p,i)=>`<li><a href="#p${i+1}"><span>${p[2]=='b'?'📊':p[3][0].split(' ')[0]}</span>${p[0]}</a></li>`).join('')+'</ol>'}
+ else{
+  let v;
+  if(p[2]=='f')v='<div class="flow">'+p[3].map(s=>`<div>${s}</div>`).join('<b>⬇</b>')+'</div>';
+  else{const max=Math.max(...p[3].map(x=>+x[1]));v=p[3].map(([l,n])=>`<div class="row">${l}<span><i style="width:${n/max*100}%"></i></span>${p[4]=='B'?'$'+n+'B':n+p[4]}</div>`).join('')+'<p><small>Source: <a href="https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report" target="_blank" rel="noopener">Stanford AI Index 2026</a></small></p>'}
+  const nav=`<nav><a href="#p${i-1}">${i>1?'Back':'Menu'}</a><a href="#home">All pages</a><a href="#p${i<P.length?i+1:0}">${i<P.length?'Next':'Finish'}</a></nav>`;
+  m.innerHTML=`<p>Page ${i} of ${P.length}</p><h2>${p[0]}</h2>${v}<p>${p[1]}</p>${nav}`;
+ }
+ scrollTo(0,0);
+}
+onhashchange=show;show();
+</script>
+</body>
+</html>
